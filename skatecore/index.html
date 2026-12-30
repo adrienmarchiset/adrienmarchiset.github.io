@@ -1,0 +1,31 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SkateCore</title>
+<meta name="description" content="Jeu de skate arcade en 3D : 4 niveaux, 4 skateurs, des combos. Au doigt, au clavier ou à la manette.">
+<meta property="og:type" content="website"><meta property="og:title" content="SkateCore"><meta property="og:description" content="Jeu de skate arcade en 3D : 4 niveaux, 4 skateurs, des combos. Au doigt, au clavier ou à la manette."><meta property="og:url" content="https://adrienmarchiset.github.io/skatecore/"><meta property="og:image" content="https://adrienmarchiset.github.io/skatecore/icon.png">
+<meta name="theme-color" content="#12202a"><meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css"><style>
+#tourne{display:none;position:fixed;inset:0;z-index:99;background:#12202a;color:#fff;align-items:center;justify-content:center;text-align:center;font:500 24px/1.4 BC,sans-serif;padding:30px}
+@media (orientation:portrait) and (pointer:coarse){#tourne{display:flex}}
+#clavier{display:none;position:fixed;left:0;right:0;bottom:8px;z-index:50;text-align:center;color:#fff;text-shadow:0 1px 3px #000;font:500 17px/1.3 BC,sans-serif;pointer-events:none}
+@media (hover:hover) and (pointer:fine){body:has(.ttl) #clavier{display:block}}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="fade"></div>
+<div id="hud" class="hid">
+  <div id="sc"><small>Score</small><b id="score">0</b><div id="best"></div></div>
+  <div id="tm"><b id="time">2:00</b></div>
+  <button id="pause" aria-label="Pause"><i></i><i></i></button>
+  <div id="flux"><div id="fluxb"></div><span>Élan</span></div>
+  <div id="toast"></div>
+  <div id="combo"><div id="cpts"></div><div id="clist"></div></div>
+  <svg id="bal" viewBox="0 0 200 60"><path id="balp" d="M14 50A124 124 0 0 1 186 50"/><circle id="bald" r="8" cx="100" cy="26"/></svg>
+  <svg id="balv" viewBox="0 0 60 200"><path d="M50 14A124 124 0 0 1 50 186"/><circle id="balvd" r="8" cx="34" cy="100"/></svg>
+  <div id="big"></div><div id="hint"></div>
+  <div id="touch"><div id="stick"><div id="knob"></div></div>
+    <div id="pad"><div class="b" data-k="grind"><u>Grind</u></div><div class="b" data-k="flip"><u>Flip</u></div><div class="b" data-k="grab"><u>Grab</u></div><div class="b" data-k="ollie"><u>Ollie</u></div><div class="b" data-k="manual"><u>Manual</u></div><div class="b off" data-k="spec"><u>Élan</u></div></div></div>
+</div>
+<div id="ui"></div>
+<div id="load"><div class="logo"><span>Skate</span><span>Core</span></div><div class="bar"><i id="lb"></i></div></div>
+<script>window.addEventListener("error",function(e){if(!window.G){var l=document.getElementById("load");l.innerHTML="<p style='max-width:520px;text-align:center;font-size:22px;padding:20px'>Le jeu n’a pas pu démarrer. Mets ton navigateur à jour, puis recharge la page.</p>";console.error(e.message)}})</script><script src="game.js"></script><div id="tourne">Tourne ton téléphone à l’horizontale pour jouer.</div>
+<div id="clavier">Clavier : flèches pour diriger · Espace ollie · J flip · K grab · L grind · M manual · I élan · Échap pause</div>
+<script>addEventListener("keydown",function(e){if(e.key==="Escape"&&window.onBackKey)onBackKey();if((e.code==="Space"||e.code.indexOf("Arrow")===0)&&!document.getElementById("hud").classList.contains("hid"))e.preventDefault()})</script></body></html>
